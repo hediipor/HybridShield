@@ -1,0 +1,5 @@
+fichier_pcap,attaque,ip_attaquant,ip_cible,debut,fin
+01_normal.pcap,Normal,,,,
+02_portscan.pcap,PortScan,192.168.122.10,192.168.122.50,2026-12-02 16:08:15,2026-12-02 16:36:49
+03_bruteforce_ssh.pcap,BruteForceSSH,192.168.122.10,192.168.122.50,2026-12-02 16:49:22,2026-12-02 16:53:29
+04_synflood.pcap,DoS,192.168.122.10,192.168.122.50,2026-12-02 17:29:46,2026-12-02 17:31:50
