@@ -1,0 +1,37 @@
+File name:           01_normal.pcap
+Number of packets:   2,395
+Capture duration:    240.085925 seconds
+Average packet rate: 9 packets/s
+
+File name:           02_portscan.pcap
+Number of packets:   132 k
+Capture duration:    1714.015533 seconds
+Average packet rate: 77 packets/s
+
+File name:           03_bruteforce_ssh.pcap
+Number of packets:   1,776
+Capture duration:    247.136116 seconds
+Average packet rate: 7 packets/s
+
+File name:           04_synflood.pcap
+Packet size limit:   inferred: 96 bytes
+Number of packets:   1,540 k
+Capture duration:    123.903825 seconds
+Average packet rate: 12 kpackets/s
+== portscan ==
+65535
+65640
+65644
+== bruteforce ==
+43
+== synflood ==
+513532
+[sudo] password for srv: 
+Sorry, try again.
+[sudo] password for srv: 
+335
+Dec 02 09:45:19 srv-cible sshd[729]: drop connection #2 from [192.168.122.10]:41268 on [192.168.122.50]:22 penalty: failed authentication
+Dec 02 09:45:19 srv-cible sshd[729]: drop connection #2 from [192.168.122.10]:41278 on [192.168.122.50]:22 penalty: failed authentication
+Dec 02 09:45:19 srv-cible sshd[729]: drop connection #2 from [192.168.122.10]:41294 on [192.168.122.50]:22 penalty: failed authentication
+Dec 02 09:45:19 srv-cible sshd[729]: drop connection #2 from [192.168.122.10]:41310 on [192.168.122.50]:22 penalty: failed authentication
+Dec 02 09:45:19 srv-cible sshd[729]: drop connection #2 from [192.168.122.10]:41326 on [192.168.122.50]:22 penalty: failed authentication

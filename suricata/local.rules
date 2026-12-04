@@ -1,0 +1,11 @@
+# HybridShield - signatures locales (sid 1000001+). Seuils : voir README.md
+# Scan SYN rapide : les ports ouverts 22/80 sont exclus (couverts par les regles suivantes).
+alert tcp $EXTERNAL_NET any -> $HOME_NET ![22,80] (msg:"HYBRIDSHIELD PortScan SYN rapide"; flags:S,CE; flow:to_server; threshold:type both, track by_src, count 20, seconds 60; classtype:attempted-recon; sid:1000001; rev:1;)
+# Scan lent (nmap -T1, une sonde toutes les 15 s).
+alert tcp $EXTERNAL_NET any -> $HOME_NET ![22,80] (msg:"HYBRIDSHIELD PortScan SYN lent"; flags:S,CE; flow:to_server; threshold:type both, track by_src, count 10, seconds 300; classtype:attempted-recon; sid:1000002; rev:1;)
+# Brute force SSH : nouvelles connexions repetees depuis une meme source.
+alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"HYBRIDSHIELD BruteForce SSH"; flags:S,CE; flow:to_server; threshold:type both, track by_src, count 5, seconds 60; classtype:attempted-admin; sid:1000003; rev:2;)
+# SYN flood, source unique.
+alert tcp $EXTERNAL_NET any -> $HOME_NET 80 (msg:"HYBRIDSHIELD SYN Flood HTTP (source unique)"; flags:S,CE; flow:to_server; threshold:type both, track by_src, count 500, seconds 10; classtype:attempted-dos; sid:1000004; rev:1;)
+# SYN flood, sources usurpees (--rand-source) : comptage par destination, ne jamais bloquer la source.
+alert tcp any any -> $HOME_NET 80 (msg:"HYBRIDSHIELD SYN Flood HTTP (volume par destination)"; flags:S,CE; flow:to_server; threshold:type both, track by_dst, count 2000, seconds 10; classtype:attempted-dos; sid:1000005; rev:1;)
