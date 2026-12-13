@@ -116,6 +116,6 @@ Aucune perte de paquets signalée (`capture.kernel_drops` absent). Délai de dé
 
 Points ouverts : `eve.json` grossit vite sous flood (130 Mo observés après les tests de flood) ; avec des sources usurpées, ne jamais bloquer par IP source.
 
-## Passage en IPS (tâche suivante)
+## Passage en IPS
 
-La section `nfq` est déjà prête (`fail-open: yes`). Il restera à lancer Suricata avec `-q 0` (override systemd) et à ajouter une règle nftables `queue num 0 bypass` qui exempte 192.168.122.1.
+Suricata reste en IDS. Le blocage est fait par nftables, piloté par le responder Python : voir `../responder/README.md`. La section `nfq` du YAML n'est pas utilisée.

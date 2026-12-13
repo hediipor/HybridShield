@@ -1,0 +1,19 @@
+[Unit]
+Description=HybridShield - blocage automatique (alertes Suricata vers nftables)
+Requires=nftables.service
+After=nftables.service suricata.service
+
+[Service]
+ExecStart=/usr/bin/python3 -I /opt/hybridshield/responder.py
+Restart=always
+RestartSec=2
+LogsDirectory=hybridshield
+CapabilityBoundingSet=CAP_NET_ADMIN
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+RestrictAddressFamilies=AF_NETLINK AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

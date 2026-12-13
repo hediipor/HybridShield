@@ -1,0 +1,24 @@
+# HybridShield : liste blanche, blocage temporaire et limite de SYN sur le port 80.
+# Les deux premieres lignes rendent le rechargement idempotent (la liste noire est alors videe).
+table inet hybridshield
+delete table inet hybridshield
+
+table inet hybridshield {
+	# hote = passerelle libvirt : jamais bloque
+	set whitelist {
+		type ipv4_addr
+		elements = { 192.168.122.1 }
+	}
+	set blacklist {
+		type ipv4_addr
+		flags timeout
+		timeout 10m
+	}
+	chain input {
+		type filter hook input priority -10; policy accept;
+		ip saddr @whitelist accept
+		ip saddr @blacklist counter drop
+		# SYN flood a sources usurpees : limite globale, sans bloquer d'adresse
+		tcp dport 80 tcp flags & (fin | syn | rst | ack) == syn limit rate over 200/second burst 400 packets counter drop
+	}
+}
