@@ -1,0 +1,7 @@
+# Python 3.13.18 (Colab, entraînement)
+scikit-learn==1.6.1
+xgboost==3.4.1
+joblib==1.6.0
+numpy==2.4.6
+pandas==2.2.3
+cicflowmeter==0.4.0   # + dataset/cfm_patch.py importé AVANT la création des flux

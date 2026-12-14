@@ -1,0 +1,77 @@
+{
+  "features_order": [
+    "Bwd Packet Length Mean",
+    "Bwd Packet Length Max",
+    "Dst Port",
+    "Flow Duration",
+    "Fwd Act Data Pkts",
+    "Fwd PSH Flags",
+    "Bwd PSH Flags",
+    "Down/Up Ratio",
+    "Fwd Packet Length Mean",
+    "Fwd Packet Length Max",
+    "Flow IAT Max",
+    "RST Flag Count",
+    "Total Fwd Packet",
+    "Flow Bytes/s",
+    "Total Length of Fwd Packet",
+    "Bwd Init Win Bytes",
+    "Bwd IAT Max",
+    "Fwd Packets/s",
+    "Bwd IAT Std",
+    "Bwd Packets/s",
+    "SYN Flag Count",
+    "Fwd IAT Mean",
+    "Fwd Packet Length Std",
+    "Flow Packets/s",
+    "FWD Init Win Bytes"
+  ],
+  "n_features": 25,
+  "class_to_id": {
+    "Normal": 0,
+    "DoS": 1,
+    "PortScan": 2,
+    "BruteForceSSH": 3
+  },
+  "id_to_class": {
+    "0": "Normal",
+    "1": "DoS",
+    "2": "PortScan",
+    "3": "BruteForceSSH"
+  },
+  "exclues": [
+    "IP source/destination",
+    "ports source",
+    "horodatage",
+    "Flow ID"
+  ],
+  "format": "colonnes dans cet ordre, valeurs au format CIC-IDS2017 version 2021 (durées et IAT en MICROSECONDES), non normalisées",
+  "corrections_avant_le_modele": {
+    "rate_fill_infinity": {
+      "Flow Bytes/s": 600000000.0,
+      "Flow Packets/s": 3000000.0
+    },
+    "rate_fill_nan": 0,
+    "negative_time_columns_clipped_to_0": [
+      "Flow Duration",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Bwd IAT Min"
+    ],
+    "note": "Appliquer ces corrections + Rate_imputed aux flux CICFlowMeter en direct, puis scaler.joblib"
+  },
+  "correspondance_cicflowmeter_python": "voir labo_feature_check.json (notebook 03) : secondes -> microsecondes, fenêtre TCP non observée = -1"
+}
