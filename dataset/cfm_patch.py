@@ -22,14 +22,17 @@ from cicflowmeter.features.flow_bytes import FlowBytes
 from cicflowmeter.features.packet_count import PacketCount
 from cicflowmeter.features.packet_length import PacketLength
 from cicflowmeter.flow import Flow
+from importlib.metadata import version
 
-
+_v = version("cicflowmeter")
+if _v != "0.4.0":
+    raise RuntimeError(f"cfm_patch prévu pour cicflowmeter 0.4.0, version installée : {_v}")
 def payload_len(packet):
     """Octets de données TCP/UDP, calculés depuis les en-têtes IP (ignore le bourrage Ethernet des trames < 60 octets)."""
     if IP not in packet:
         return 0
     ip = packet[IP]
-    total = ip.len if ip.len is not None else len(bytes(ip))
+    total = ip.len if ip.len else len(bytes(ip))
     ihl = (ip.ihl or 5) * 4
     if TCP in packet:
         l4 = (packet[TCP].dataofs or 5) * 4
