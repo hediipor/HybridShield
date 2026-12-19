@@ -8,6 +8,9 @@ client_secret*.json
 *.joblib
 *.pcap
 
+
 # modèle livré à Hedi (contrat ML <-> IDPS, 3 Mo) : seul joblib versionné
 !models/hybridshield_pipeline.joblib
 __pycache__/
+# Logs locaux et données de test
+logs/
