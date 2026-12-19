@@ -19,7 +19,7 @@ Kali -> Suricata (alerte dans eve.json) -> responder.py -> nft add element ... b
 
 - Bloquent (IP source réelle) : sid locaux 1000001, 1000002 (scan), 1000003 (brute force SSH), 1000004 (SYN flood, source unique) et, en renfort, ET 2001219 et 2006546 (SSH). Toute autre règle ET est ignorée (les ET DROP/CINS se déclenchent sur les adresses usurpées d'un flood).
 - sid 1000005 (flood, sources usurpées) : aucune IP bloquée ; la limite nftables de SYN sur le port 80 absorbe le flood.
-- Durées : 10 min, puis 1 h, puis 24 h (infractions dans les dernières 24 h, relues dans le journal : survit à un redémarrage).
+- Durées : 10 min, puis 1 h, puis 24 h (infractions dans les dernières 24 h, mémoire dans `/var/lib/hybridshield/offences.json`, verrouillée par flock, indépendante de la rotation du journal).
 - Jamais bloqués : 192.168.122.1 (set nftables, avant la liste noire) et 192.168.122.50 (garde-fou dans le code).
 - Journal JSON : `/var/log/hybridshield/responder.jsonl` (champs `time`, `action`, `ip`, `reason`, `sid`, `duration`, `label`, `confidence`, `source`).
 
@@ -32,7 +32,7 @@ from responder import decide
 decide(ip, label, confidence, "ml", "raison")   # label : Normal | PortScan | BruteForceSSH | DoS
 ```
 
-`source="ml"` : bloque seulement si `confidence >= ML_THRESHOLD` (0,9, à confirmer, question ouverte du doc Contexte) et `label` ∈ {PortScan, BruteForceSSH}. Un label `DoS` venant du ML n'est jamais bloqué par IP (journalisé `skip_spoofable`) : un flux SYN ne prouve pas l'adresse source.
+`source="ml"` : bloque seulement si `confidence >= ML_THRESHOLDS[label]` (PortScan 0,9, BruteForceSSH 0,9 : seuil unique, revu après les mesures en direct ; DoS 0,7 sert seulement à journaliser `skip_spoofable`) et `label` ∈ {PortScan, BruteForceSSH}. Un label `DoS` venant du ML n'est jamais bloqué par IP (journalisé `skip_spoofable`) : un flux SYN ne prouve pas l'adresse source.
 
 ## Installation (srv-cible)
 

@@ -8,6 +8,7 @@ ExecStart=/usr/bin/python3 -I /opt/hybridshield/responder.py
 Restart=always
 RestartSec=2
 LogsDirectory=hybridshield
+StateDirectory=hybridshield
 CapabilityBoundingSet=CAP_NET_ADMIN
 NoNewPrivileges=yes
 ProtectSystem=strict

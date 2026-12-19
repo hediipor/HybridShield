@@ -1,0 +1,22 @@
+[Unit]
+Description=HybridShield - capteur ML temps reel (cicflowmeter + Random Forest)
+Requires=nftables.service
+After=nftables.service suricata.service hybridshield-responder.service
+
+[Service]
+# venv et depot dans /home/srv (illisibles pour root sans CAP_DAC_READ_SEARCH, d'ou la capacite) ; python -I : sensor.py ajoute lui-meme ses chemins
+ExecStart=/home/srv/hs-venv/bin/python -I /home/srv/HybridShield/idps/sensor/sensor.py --iface enp1s0
+Restart=always
+RestartSec=2
+LogsDirectory=hybridshield
+StateDirectory=hybridshield
+CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN CAP_DAC_READ_SEARCH
+AmbientCapabilities=CAP_NET_RAW CAP_NET_ADMIN CAP_DAC_READ_SEARCH
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=yes
+RestrictAddressFamilies=AF_NETLINK AF_UNIX AF_PACKET
+
+[Install]
+WantedBy=multi-user.target

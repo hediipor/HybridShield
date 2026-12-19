@@ -1,19 +1,26 @@
 #!/usr/bin/env python3
 """HybridShield : lit eve.json et bloque les attaquants dans le set nftables `blacklist`."""
+import fcntl
 import ipaddress
 import json
 import os
 import subprocess
+import tempfile
 import time
+from contextlib import contextmanager
 
 EVE = "/var/log/suricata/eve.json"
 LOG = "/var/log/hybridshield/responder.jsonl"
+STATE = "/var/lib/hybridshield/offences.json"  # {ip: [horodatages des blocs]}, independant de la rotation du journal
 SERVER = "192.168.122.50"
 NEVER = {"192.168.122.1", SERVER}  # doublon volontaire de la liste blanche nftables
 SET = ["inet", "hybridshield", "blacklist"]
 DURATIONS = [600, 3600, 86400]     # 1re, 2e, 3e infraction et suivantes (s)
 MEMORY = 86400                     # une infraction est oubliee apres 24 h
-ML_THRESHOLD = 0.9
+# Seuil de predict_proba par classe, partage par decide() et le capteur ML. Decision du 2026-12-19 revue apres les
+# mesures en direct : seuil unique 0,9 (un SSH normal a atteint 0,788 ; scans 0,98-0,99 ; hydra 1,0).
+# DoS : ne bloque jamais, le seuil ne sert qu'a journaliser skip_spoofable.
+ML_THRESHOLDS = {"PortScan": 0.9, "BruteForceSSH": 0.9, "DoS": 0.7}
 
 # sid -> classe du contrat ML. Une regle absente d'ici ne bloque jamais (ex. ET DROP/CINS :
 # elles se declenchent sur les sources usurpees d'un SYN flood).
@@ -32,20 +39,38 @@ def log(action, **fields):
         f.write(json.dumps(entry) + "\n")
 
 
-def offences(ip):
-    """Blocages passes de cette IP, relus dans le journal (survit aux redemarrages)."""
-    count = 0
+def _load():
     try:
-        with open(LOG) as f:
-            for line in f:
-                try:
-                    e = json.loads(line)
-                    count += e["action"] == "block" and e["ip"] == ip and time.time() - e["ts"] < MEMORY
-                except (ValueError, KeyError):
-                    continue
-    except FileNotFoundError:
-        pass
-    return count
+        with open(STATE) as f:
+            return json.load(f)
+    except (FileNotFoundError, ValueError):
+        return {}  # shortcut: un fichier corrompu remet la memoire a zero, a durcir si ca arrive
+
+
+def offences(ip):
+    """Blocages de cette IP dans les dernieres 24 h (lecture sans verrou : l'ecriture est atomique)."""
+    return sum(time.time() - t < MEMORY for t in _load().get(ip, []))
+
+
+@contextmanager
+def locked():
+    """Verrou inter-processus (responder + capteur) : fichier a part, car os.replace change l'inode de STATE."""
+    os.makedirs(os.path.dirname(STATE), exist_ok=True)
+    with open(STATE + ".lock", "a") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        yield
+
+
+def record(ip):
+    """Ajoute un blocage, purge ce qui a plus de 24 h, ecrit en atomique (a appeler sous locked())."""
+    now = time.time()
+    state = {k: [t for t in v if now - t < MEMORY] for k, v in _load().items()}
+    state = {k: v for k, v in state.items() if v}
+    state.setdefault(ip, []).append(now)
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(STATE))
+    with os.fdopen(fd, "w") as f:
+        json.dump(state, f)
+    os.replace(tmp, STATE)
 
 
 def decide(ip, label, confidence, source, reason, sid=None, **extra):
@@ -58,19 +83,21 @@ def decide(ip, label, confidence, source, reason, sid=None, **extra):
         return
     info = dict(ip=ip, label=label, confidence=confidence, source=source, reason=reason, sid=sid, **extra)
     if source == "ml":
-        if label not in ("PortScan", "BruteForceSSH", "DoS") or not confidence >= ML_THRESHOLD:
+        if not confidence >= ML_THRESHOLDS.get(label, 2.0):  # classe inconnue : jamais atteint
             return
         if label == "DoS":  # un flux SYN seul ne prouve pas l'adresse source
             return log("skip_spoofable", **info)
     if ip in NEVER:
         return log("skip_whitelist", **info)
-    # Suricata voit encore les paquets bloques : pas une nouvelle infraction.
-    if nft("get", ip).returncode == 0:
-        return
-    duration = DURATIONS[min(offences(ip), len(DURATIONS) - 1)]
-    result = nft("add", "%s timeout %ds" % (ip, duration))
-    if result.returncode:
-        return log("error", error=result.stderr.strip(), **info)
+    with locked():  # lecture du compteur + blocage + enregistrement : un seul processus a la fois
+        # Suricata voit encore les paquets bloques : pas une nouvelle infraction.
+        if nft("get", ip).returncode == 0:
+            return
+        duration = DURATIONS[min(offences(ip), len(DURATIONS) - 1)]
+        result = nft("add", "%s timeout %ds" % (ip, duration))
+        if result.returncode:
+            return log("error", error=result.stderr.strip(), **info)
+        record(ip)
     log("block", duration=duration, **info)
 
 
