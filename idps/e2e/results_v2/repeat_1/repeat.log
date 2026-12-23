@@ -1,0 +1,19 @@
+== blocage 1 (attendu 600 s)
+{"time":"2026-12-23T01:49:23+0100","source":"suricata","duration":600}
+== attente de l'expiration reelle (~10 min)
+expire apres 597 s d'attente
+== rotation : logrotate suricata + responder.jsonl vide (copytruncate)
+offences.json:
+{"192.168.122.10": [1797986963.1165462]}== blocage 2 (attendu 3600 s)
+{"time":"2026-12-23T01:59:30+0100","source":"suricata","duration":3600}
+== blocage 3 (attendu 86400 s ; expiration FORCEE a la main, pas d'attente d'1 h)
+{"time":"2026-12-23T01:59:36+0100","source":"ml","duration":86400}
+== etat final
+table inet hybridshield {
+	set blacklist {
+		type ipv4_addr
+		timeout 10m
+		elements = { 192.168.122.10 timeout 1d expires 23h59m56s276ms }
+	}
+}
+{"192.168.122.10": [1797986963.1165462, 1797987570.6041658, 1797987576.3341515]}

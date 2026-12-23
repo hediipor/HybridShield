@@ -33,7 +33,7 @@ META = json.loads((ROOT / "models" / "features.json").read_text(encoding="utf-8"
 FEATURES = META["features_order"]
 ID_TO_CLASS = {int(k): v for k, v in META["id_to_class"].items()}
 MIN_FLOWS = 3  # flux suspects (meme IP, meme label) avant decide(), dans la fenetre de la classe (s) :
-WINDOWS = {"PortScan": 10, "BruteForceSSH": 120, "DoS": 10}  # hydra : connexions longues, flux rares
+WINDOWS = {"PortScan": 10, "BruteForceSSH": 180, "DoS": 10}  # hydra -W 10 : un flux toutes les 80 s, donc 3 flux en 160 s
 ALERT_FLOOR = 0.7  # sous ce score, rien n'est journalise : le SSH normal sort BruteForceSSH vers 0,57 (66 flux sur 81)
 
 
@@ -173,6 +173,9 @@ def main():
     try:
         while True:
             time.sleep(1)
+            if not sniffer.thread.is_alive():  # sinon le service reste "active" mais aveugle ; systemd relance
+                responder.log("error", error="capteur ML : capture arretee")
+                sys.exit(1)
             sensor.tick(time.time())
     finally:
         sniffer.stop()

@@ -1,0 +1,95 @@
+### 2026-12-22 23:18:08 deploiement
+active
+active
+srv-ok
+sudo-ok
+active
+active
+active
+active
+/etc/hybridshield.nft
+/usr/bin/tcpdump
+/usr/bin/top
+kali-ok
+sudo-ok
+/usr/bin/nmap
+/usr/bin/hydra
+/usr/sbin/hping3
+/home/att/hybridshield/passwords.txt
+201
+### 2026-12-22 23:18:19 tour 1 : normal
+blocages (attendu 0) : 0
+45 flux ; etiquettes : {'BruteForceSSH': 6, 'Normal': 39}
+| score | max | p99 | p95 | mediane | >=0.7 | >=0.8 | >=0.9 |
+|---|---|---|---|---|---|---|---|
+| p_DoS | 0.093 | 0.093 | 0.084 | 0.003 | 0 | 0 | 0 |
+| p_PortScan | 0.190 | 0.190 | 0.172 | 0.019 | 0 | 0 | 0 |
+| p_BruteForceSSH | 0.553 | 0.553 | 0.553 | 0.204 | 0 | 0 | 0 |
+
+flux SSH (port 22) : 27, p_BruteForceSSH max 0.553, mediane 0.331, marge sous 0,9 = 0.347
+### 2026-12-22 23:30:02 tour 1 : hydra_t1
+fait: idps/e2e/results_v2/hydra_t1_both_1
+{"contaminated": false, "scenario": "hydra_t1", "mode": "both", "n": "1", "t0": 1797978720.939066, "first_guard": "ml", "first_action": "alert", "first_delay": 26.66, "blocked": true, "block_guard": "suricata", "block_delay": 56.52, "block_label": "BruteForceSSH", "conf": 1.0, "actions": {"ml:alert": 2, "suricata:block": 1, "suricata:alert": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "suricata_cpu_mean": 1.1, "suricata_cpu_max": 2.0, "suricata_ram_mb": 549, "sensor_cpu_mean": 1.6, "sensor_cpu_max": 10.0, "sensor_ram_mb": 209}
+### 2026-12-22 23:32:20 tour 1 : hydra_t1_w1
+fait: idps/e2e/results_v2/hydra_t1_w1_both_1
+{"contaminated": false, "scenario": "hydra_t1_w1", "mode": "both", "n": "1", "t0": 1797978849.313821, "first_guard": "ml", "first_action": "alert", "first_delay": 31.76, "blocked": true, "block_guard": "ml", "block_delay": 85.46, "block_label": "BruteForceSSH", "conf": 0.8766666666666666, "actions": {"ml:alert": 2, "suricata:alert": 1, "ml:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "sensor_cpu_mean": 1.8, "sensor_cpu_max": 24.0, "sensor_ram_mb": 210, "suricata_cpu_mean": 1.1, "suricata_cpu_max": 2.0, "suricata_ram_mb": 531}
+### 2026-12-22 23:34:57 tour 1 : hydra_t1_w2
+fait: idps/e2e/results_v2/hydra_t1_w2_both_1
+{"contaminated": false, "scenario": "hydra_t1_w2", "mode": "both", "n": "1", "t0": 1797979006.736857, "first_guard": "ml", "first_action": "alert", "first_delay": 30.72, "blocked": true, "block_guard": "ml", "block_delay": 93.74, "block_label": "BruteForceSSH", "conf": 0.8333333333333335, "actions": {"ml:alert": 2, "suricata:alert": 1, "ml:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "suricata_cpu_mean": 1.1, "suricata_cpu_max": 2.0, "suricata_ram_mb": 517, "sensor_cpu_mean": 1.6, "sensor_cpu_max": 26.0, "sensor_ram_mb": 209}
+### 2026-12-22 23:37:43 tour 1 : hydra_t1_w4
+fait: idps/e2e/results_v2/hydra_t1_w4_both_1
+{"contaminated": false, "scenario": "hydra_t1_w4", "mode": "both", "n": "1", "t0": 1797979172.035771, "first_guard": "ml", "first_action": "alert", "first_delay": 44.87, "blocked": true, "block_guard": "ml", "block_delay": 130.09, "block_label": "BruteForceSSH", "conf": 0.8133333333333335, "actions": {"ml:alert": 2, "ml:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "suricata_cpu_mean": 1.1, "suricata_cpu_max": 2.0, "suricata_ram_mb": 556, "sensor_cpu_mean": 1.4, "sensor_cpu_max": 24.0, "sensor_ram_mb": 211}
+### 2026-12-22 23:41:05 tour 1 : hydra_t1_w10
+fait: idps/e2e/results_v2/hydra_t1_w10_both_1
+{"contaminated": false, "scenario": "hydra_t1_w10", "mode": "both", "n": "1", "t0": 1797979374.352207, "first_guard": "ml", "first_action": "alert", "first_delay": 10.39, "blocked": true, "block_guard": "ml", "block_delay": 168.01, "block_label": "BruteForceSSH", "conf": 0.8901666666666667, "actions": {"ml:alert": 2, "ml:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "sensor_cpu_mean": 1.8, "sensor_cpu_max": 26.0, "sensor_ram_mb": 210, "suricata_cpu_mean": 1.1, "suricata_cpu_max": 2.0, "suricata_ram_mb": 549}
+### 2026-12-22 23:45:05 tour 2 : normal
+ssh: connect to host 192.168.122.50 port 22: Connection timed out
+Kali ne peut pas se connecter a srv@192.168.122.50 par cle SSH
+### 2026-12-22 23:45:10 ECHEC de l'essai normal 2 (on continue)
+### 2026-12-22 23:45:10 tour 2 : hydra_t1
+fait: idps/e2e/results_v2/hydra_t1_both_2
+{"contaminated": false, "scenario": "hydra_t1", "mode": "both", "n": "2", "t0": 1797979628.679454, "first_guard": "ml", "first_action": "alert", "first_delay": 18.64, "blocked": true, "block_guard": "suricata", "block_delay": 56.6, "block_label": "BruteForceSSH", "conf": 1.0, "actions": {"ml:alert": 2, "suricata:block": 1, "suricata:alert": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "suricata_cpu_mean": 1.1, "suricata_cpu_max": 3.0, "suricata_ram_mb": 549, "sensor_cpu_mean": 1.5, "sensor_cpu_max": 10.0, "sensor_ram_mb": 209}
+### 2026-12-22 23:47:28 tour 2 : hydra_t1_w1
+fait: idps/e2e/results_v2/hydra_t1_w1_both_2
+{"contaminated": false, "scenario": "hydra_t1_w1", "mode": "both", "n": "2", "t0": 1797979759.320329, "first_guard": "ml", "first_action": "alert", "first_delay": 31.64, "blocked": true, "block_guard": "ml", "block_delay": 77.3, "block_label": "BruteForceSSH", "conf": 0.9266666666666665, "actions": {"ml:alert": 2, "suricata:alert": 1, "ml:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "suricata_cpu_mean": 1.1, "suricata_cpu_max": 2.0, "suricata_ram_mb": 531, "sensor_cpu_mean": 1.6, "sensor_cpu_max": 19.8, "sensor_ram_mb": 209}
+### 2026-12-22 23:49:59 tour 2 : hydra_t1_w2
+fait: idps/e2e/results_v2/hydra_t1_w2_both_2
+{"contaminated": false, "scenario": "hydra_t1_w2", "mode": "both", "n": "2", "t0": 1797979908.466332, "first_guard": "ml", "first_action": "alert", "first_delay": 34.71, "blocked": true, "block_guard": "ml", "block_delay": 93.72, "block_label": "BruteForceSSH", "conf": 0.8666666666666666, "actions": {"ml:alert": 2, "suricata:alert": 1, "ml:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "sensor_cpu_mean": 1.7, "sensor_cpu_max": 26.0, "sensor_ram_mb": 211, "suricata_cpu_mean": 1.1, "suricata_cpu_max": 2.0, "suricata_ram_mb": 549}
+### 2026-12-22 23:52:45 tour 2 : hydra_t1_w4
+fait: idps/e2e/results_v2/hydra_t1_w4_both_2
+{"contaminated": false, "scenario": "hydra_t1_w4", "mode": "both", "n": "2", "t0": 1797980073.86756, "first_guard": "ml", "first_action": "alert", "first_delay": 42.93, "blocked": true, "block_guard": "ml", "block_delay": 126.21, "block_label": "BruteForceSSH", "conf": 0.8033333333333332, "actions": {"ml:alert": 2, "ml:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "suricata_cpu_mean": 1.1, "suricata_cpu_max": 2.0, "suricata_ram_mb": 549, "sensor_cpu_mean": 1.5, "sensor_cpu_max": 26.7, "sensor_ram_mb": 210}
+### 2026-12-22 23:56:03 tour 2 : hydra_t1_w10
+fait: idps/e2e/results_v2/hydra_t1_w10_both_2
+{"contaminated": false, "scenario": "hydra_t1_w10", "mode": "both", "n": "2", "t0": 1797980272.444347, "first_guard": "ml", "first_action": "alert", "first_delay": 8.39, "blocked": true, "block_guard": "ml", "block_delay": 166.04, "block_label": "BruteForceSSH", "conf": 0.8901666666666667, "actions": {"ml:alert": 2, "ml:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "suricata_cpu_mean": 1.1, "suricata_cpu_max": 2.0, "suricata_ram_mb": 524, "sensor_cpu_mean": 1.7, "sensor_cpu_max": 24.0, "sensor_ram_mb": 210}
+### 2026-12-23 00:00:02 tour 3 : normal
+ssh: connect to host 192.168.122.50 port 22: Connection timed out
+Kali ne peut pas se connecter a srv@192.168.122.50 par cle SSH
+### 2026-12-23 00:00:07 ECHEC de l'essai normal 3 (on continue)
+### 2026-12-23 00:00:07 tour 3 : hydra_t1
+fait: idps/e2e/results_v2/hydra_t1_both_3
+{"contaminated": false, "scenario": "hydra_t1", "mode": "both", "n": "3", "t0": 1797980526.857297, "first_guard": "ml", "first_action": "alert", "first_delay": 26.8, "blocked": true, "block_guard": "ml", "block_delay": 72.37, "block_label": "BruteForceSSH", "conf": 0.9066666666666667, "actions": {"ml:alert": 2, "suricata:alert": 1, "ml:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "sensor_cpu_mean": 1.8, "sensor_cpu_max": 24.8, "sensor_ram_mb": 210, "suricata_cpu_mean": 1.1, "suricata_cpu_max": 2.0, "suricata_ram_mb": 549}
+### 2026-12-23 00:02:43 tour 3 : hydra_t1_w1
+fait: idps/e2e/results_v2/hydra_t1_w1_both_3
+{"contaminated": false, "scenario": "hydra_t1_w1", "mode": "both", "n": "3", "t0": 1797980672.521803, "first_guard": "ml", "first_action": "alert", "first_delay": 25.57, "blocked": true, "block_guard": "ml", "block_delay": 69.15, "block_label": "BruteForceSSH", "conf": 0.9266666666666665, "actions": {"ml:alert": 2, "suricata:alert": 1, "ml:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "sensor_cpu_mean": 1.7, "sensor_cpu_max": 23.0, "sensor_ram_mb": 209, "suricata_cpu_mean": 1.1, "suricata_cpu_max": 2.0, "suricata_ram_mb": 549}
+### 2026-12-23 00:05:04 tour 3 : hydra_t1_w2
+fait: idps/e2e/results_v2/hydra_t1_w2_both_3
+{"contaminated": false, "scenario": "hydra_t1_w2", "mode": "both", "n": "3", "t0": 1797980814.115337, "first_guard": "ml", "first_action": "alert", "first_delay": 32.65, "blocked": true, "block_guard": "ml", "block_delay": 89.68, "block_label": "BruteForceSSH", "conf": 0.8766666666666666, "actions": {"ml:alert": 2, "suricata:alert": 1, "ml:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "sensor_cpu_mean": 1.7, "sensor_cpu_max": 26.0, "sensor_ram_mb": 210, "suricata_cpu_mean": 1.1, "suricata_cpu_max": 2.0, "suricata_ram_mb": 549}
+### 2026-12-23 00:07:46 tour 3 : hydra_t1_w4
+fait: idps/e2e/results_v2/hydra_t1_w4_both_3
+{"contaminated": false, "scenario": "hydra_t1_w4", "mode": "both", "n": "3", "t0": 1797980975.555523, "first_guard": "ml", "first_action": "alert", "first_delay": 44.96, "blocked": true, "block_guard": "ml", "block_delay": 130.26, "block_label": "BruteForceSSH", "conf": 0.8033333333333335, "actions": {"ml:alert": 2, "ml:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "suricata_cpu_mean": 1.2, "suricata_cpu_max": 2.0, "suricata_ram_mb": 549, "sensor_cpu_mean": 1.4, "sensor_cpu_max": 22.0, "sensor_ram_mb": 211}
+### 2026-12-23 00:11:09 tour 3 : hydra_t1_w10
+fait: idps/e2e/results_v2/hydra_t1_w10_both_3
+{"contaminated": false, "scenario": "hydra_t1_w10", "mode": "both", "n": "3", "t0": 1797981178.348878, "first_guard": "ml", "first_action": "alert", "first_delay": 10.4, "blocked": true, "block_guard": "ml", "block_delay": 159.1, "block_label": "BruteForceSSH", "conf": 0.8901666666666667, "actions": {"ml:alert": 2, "ml:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "suricata_cpu_mean": 1.2, "suricata_cpu_max": 3.0, "suricata_ram_mb": 527, "sensor_cpu_mean": 1.8, "sensor_cpu_max": 27.7, "sensor_ram_mb": 210}
+### 2026-12-23 00:15:00 resume
+| scenario | mode | blocages | 1re garde | delai bloc. s moy (min-max) | faux blocs | suricata CPU moy / RAM Mo | capteur CPU moy / RAM Mo |
+|---|---|---|---|---|---|---|---|
+| hydra_t1 | both | 3/3 | {'ml': 3} | 61.8 (56.5-72.4) | 0 | 1.1 (1.1-1.1) / 549 | 1.6 (1.5-1.8) / 210 |
+| hydra_t1_w1 | both | 3/3 | {'ml': 3} | 77.3 (69.2-85.5) | 0 | 1.1 (1.1-1.1) / 549 | 1.7 (1.6-1.8) / 210 |
+| hydra_t1_w10 | both | 3/3 | {'ml': 3} | 164.4 (159.1-168.0) | 0 | 1.1 (1.1-1.2) / 549 | 1.8 (1.7-1.8) / 210 |
+| hydra_t1_w2 | both | 3/3 | {'ml': 3} | 92.4 (89.7-93.7) | 0 | 1.1 (1.1-1.1) / 549 | 1.7 (1.6-1.7) / 211 |
+| hydra_t1_w4 | both | 3/3 | {'ml': 3} | 128.9 (126.2-130.3) | 0 | 1.1 (1.1-1.2) / 556 | 1.4 (1.4-1.5) / 211 |
+active
+active
+active
+active
+### 2026-12-23 00:15:01 TERMINE

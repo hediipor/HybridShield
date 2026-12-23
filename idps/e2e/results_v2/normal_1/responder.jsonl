@@ -1,0 +1,4 @@
+{"ts": 1797978009.3480258, "time": "2026-12-22T23:20:09+0100", "action": "sensor_start", "iface": "enp1s0", "idle": 5}
+{"ts": 1797978134.4779239, "time": "2026-12-22T23:22:14+0100", "action": "alert", "ip": "192.168.122.10", "label": "BruteForceSSH", "confidence": 1.0, "source": "suricata", "reason": "ET SCAN Potential SSH Scan", "sid": 2001219}
+{"ts": 1797978424.4370003, "time": "2026-12-22T23:27:04+0100", "action": "alert", "ip": "192.168.122.10", "label": "BruteForceSSH", "confidence": 1.0, "source": "suricata", "reason": "ET SCAN Potential SSH Scan", "sid": 2001219}
+{"ts": 1797978552.3084064, "time": "2026-12-22T23:29:12+0100", "action": "alert", "ip": "192.168.122.10", "label": "BruteForceSSH", "confidence": 1.0, "source": "suricata", "reason": "ET SCAN Potential SSH Scan", "sid": 2001219}

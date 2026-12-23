@@ -1,0 +1,4 @@
+{"ts": 1797980930.4838314, "time": "2026-12-23T00:08:50+0100", "action": "sensor_start", "iface": "enp1s0", "idle": 5}
+{"ts": 1797981020.5174007, "time": "2026-12-23T00:10:20+0100", "action": "alert", "ip": "192.168.122.10", "label": "BruteForceSSH", "confidence": 0.8033, "source": "ml", "reason": "ML BruteForceSSH p=0.80", "sid": null, "flow_start": "2026-12-23T00:09:35.839420+01:00"}
+{"ts": 1797981061.0443196, "time": "2026-12-23T00:11:01+0100", "action": "alert", "ip": "192.168.122.10", "label": "BruteForceSSH", "confidence": 0.8133, "source": "ml", "reason": "ML BruteForceSSH p=0.81", "sid": null, "flow_start": "2026-12-23T00:10:18.568002+01:00"}
+{"ts": 1797981105.8172085, "time": "2026-12-23T00:11:45+0100", "action": "block", "duration": 600, "ip": "192.168.122.10", "label": "BruteForceSSH", "confidence": 0.8033333333333335, "source": "ml", "reason": "ML BruteForceSSH p=0.80 (3 flux en 180 s)", "sid": null, "flow_start": "2026-12-23T00:10:59.217302+01:00"}

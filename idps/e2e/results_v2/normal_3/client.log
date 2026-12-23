@@ -1,0 +1,46 @@
+01:25:06 commande courte
+ 01:25:06 up  5:29,  3 users,  load average: 0.35, 0.19, 0.10
+01:25:31 session, pauses > 5 s
+01:26:29 frappe au clavier
+01:26:56 petit scp aller-retour
+01:27:31 gros scp
+01:27:56 navigation web
+200
+200
+200
+200
+200
+200
+01:28:09 refus d'authentification
+srv@192.168.122.50: Permission denied (publickey,password).
+01:28:34 commande courte
+ 01:28:34 up  5:32,  3 users,  load average: 0.24, 0.19, 0.11
+01:28:59 session, pauses > 5 s
+01:30:02 frappe au clavier
+01:30:29 petit scp aller-retour
+01:31:05 gros scp
+01:31:30 navigation web
+200
+200
+200
+200
+200
+200
+01:31:42 refus d'authentification
+srv@192.168.122.50: Permission denied (publickey,password).
+01:32:08 commande courte
+ 01:32:08 up  5:36,  3 users,  load average: 0.07, 0.12, 0.09
+01:32:33 session, pauses > 5 s
+01:33:31 frappe au clavier
+01:33:59 petit scp aller-retour
+01:34:35 gros scp
+01:35:00 navigation web
+200
+200
+200
+200
+200
+200
+01:35:12 refus d'authentification
+srv@192.168.122.50: Permission denied (publickey,password).
+01:35:37 fin

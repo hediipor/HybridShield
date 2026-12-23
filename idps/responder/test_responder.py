@@ -38,12 +38,14 @@ def entries(action):
 r.log("start")
 alert(2400004, "1.2.3.4")          # reputation ET : ignoree
 alert(2010935, "1.2.3.4")          # ET port unique : ignoree
+alert(2001219)                     # 5 SYN en 120 s : alerte seulement
+assert entries("alert")[-1]["sid"] == 2001219
 alert(1000005, "5.6.7.8")          # sources usurpees : pas de blocage
 alert(1000001, "192.168.122.1")    # liste blanche
 alert(1000001, dst="8.8.8.8")      # pas vers le serveur
 r.decide("192.168.122.10", "DoS", 0.99, "ml", "x")
 r.decide("192.168.122.10", "PortScan", 0.89, "ml", "x")
-r.decide("192.168.122.10", "BruteForceSSH", 0.89, "ml", "x")   # seuil unique 0,9
+r.decide("192.168.122.10", "BruteForceSSH", 0.79, "ml", "x")   # seuil SSH 0,8
 r.decide("192.168.122.10", "Inconnue", 1.0, "ml", "x")
 r.decide("192.168.122.10; flush ruleset", "PortScan", 0.99, "ml", "x")
 r.handle(b'{"event_type":"alert", broken')
@@ -58,7 +60,8 @@ assert len(entries("block")) == 4
 r.decide("10.0.0.9", "PortScan", 0.95, "ml", "x")
 r.decide("10.0.0.11", "PortScan", 0.9, "ml", "x")
 r.decide("10.0.0.12", "BruteForceSSH", 0.9, "ml", "x")
-assert {"10.0.0.11", "10.0.0.12"} <= blocked
+r.decide("10.0.0.13", "BruteForceSSH", 0.8, "ml", "x")
+assert {"10.0.0.11", "10.0.0.12", "10.0.0.13"} <= blocked
 alert(2006546, "10.0.0.8")
 assert {"10.0.0.8", "10.0.0.9"} <= blocked
 assert "10.0.0.9" in blocked

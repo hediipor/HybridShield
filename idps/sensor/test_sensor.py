@@ -2,7 +2,9 @@
 """Auto-test de l'agregation, sans modele ni reseau : python3 idps/sensor/test_sensor.py (venv du capteur)"""
 import csv
 import os
+import sys
 import tempfile
+from types import SimpleNamespace
 
 import pandas as pd
 from sensor import ROOT, Aggregator, Sensor, responder
@@ -28,14 +30,14 @@ assert len(logs) == 5
 for t in (300, 311, 322):                           # 3 flux mais hors fenetre de 10 s
     a.detect("10.0.0.3", "PortScan", 0.9, 0, t)
 assert len(calls) == 1
-for t in (500, 550, 600):                           # BruteForceSSH : fenetre de 120 s, 3 flux espaces de 50 s
+for t in (500, 580, 660):                           # BruteForceSSH : fenetre de 180 s, 3 flux espaces de 80 s
     a.detect("10.0.0.4", "BruteForceSSH", 0.9, 0, t)
 assert calls[-1] == ("10.0.0.4", "BruteForceSSH")
 n = len(calls)
 for t in (700, 750, 800):                           # PortScan : fenetre de 10 s, memes ecarts -> pas de decision
     a.detect("10.0.0.5", "PortScan", 0.95, 0, t)
 assert len(calls) == n
-a.detect("10.0.0.6", "PortScan", 0.89, 0, 900)       # seuil unique 0,9 : 0,89 ne compte pas
+a.detect("10.0.0.6", "PortScan", 0.89, 0, 900)       # seuil PortScan 0,9 : 0,89 ne compte pas
 a.detect("10.0.0.6", "PortScan", 0.89, 0, 901)
 a.detect("10.0.0.6", "PortScan", 0.89, 0, 902)
 assert len(calls) == n
@@ -57,4 +59,16 @@ rows = list(csv.DictReader(open(out)))
 assert len(rows) == len(flows) == 40
 assert {r["label"] for r in rows} == {"Normal", "PortScan", "BruteForceSSH", "DoS"}
 assert all(abs(sum(float(r["p_" + c]) for c in sensor.classes) - 1) < 0.01 for r in rows)
+
+# thread de capture mort : le capteur doit s'arreter (systemd le relance), pas continuer a l'aveugle
+import sensor as sensor_module
+errors = []
+responder.log = lambda action, **f: errors.append(action)
+Sensor.sniffer = lambda self, **k: SimpleNamespace(start=lambda: None, stop=lambda: None, thread=SimpleNamespace(is_alive=lambda: False))
+sys.argv = ["sensor.py"]
+try:
+    sensor_module.main()
+    raise AssertionError("SystemExit attendu")
+except SystemExit as e:
+    assert e.code == 1 and errors[-1] == "error"
 print("OK")

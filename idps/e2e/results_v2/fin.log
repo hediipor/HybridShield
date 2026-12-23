@@ -1,0 +1,43 @@
+blocages (attendu 0) : 0
+47 flux ; etiquettes : {'BruteForceSSH': 6, 'Normal': 41}
+| score | max | p99 | p95 | mediane | >=0.7 | >=0.8 | >=0.9 |
+|---|---|---|---|---|---|---|---|
+| p_DoS | 0.093 | 0.093 | 0.079 | 0.002 | 0 | 0 | 0 |
+| p_PortScan | 0.190 | 0.190 | 0.172 | 0.019 | 0 | 0 | 0 |
+| p_BruteForceSSH | 0.553 | 0.553 | 0.553 | 0.175 | 0 | 0 | 0 |
+
+flux SSH (port 22) : 29, p_BruteForceSSH max 0.553, mediane 0.331, marge sous 0,9 = 0.347
+blocages (attendu 0) : 0
+47 flux ; etiquettes : {'BruteForceSSH': 6, 'Normal': 41}
+| score | max | p99 | p95 | mediane | >=0.7 | >=0.8 | >=0.9 |
+|---|---|---|---|---|---|---|---|
+| p_DoS | 0.093 | 0.093 | 0.093 | 0.000 | 0 | 0 | 0 |
+| p_PortScan | 0.179 | 0.179 | 0.172 | 0.019 | 0 | 0 | 0 |
+| p_BruteForceSSH | 0.563 | 0.563 | 0.553 | 0.214 | 0 | 0 | 0 |
+
+flux SSH (port 22) : 29, p_BruteForceSSH max 0.563, mediane 0.331, marge sous 0,9 = 0.337
+fait: idps/e2e/results_v2/scan_T1_both_1
+{"contaminated": false, "scenario": "scan_T1", "mode": "both", "n": "1", "t0": 1797986231.406678, "first_guard": "ml", "first_action": "alert", "first_delay": 5.37, "blocked": true, "block_guard": "suricata", "block_delay": 150.22, "block_label": "PortScan", "conf": 1.0, "actions": {"ml:alert": 10, "suricata:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "suricata_cpu_mean": 1.4, "suricata_cpu_max": 3.0, "suricata_ram_mb": 549, "sensor_cpu_mean": 1.7, "sensor_cpu_max": 27.0, "sensor_ram_mb": 210}
+fait: idps/e2e/results_v2/scan_T1_both_2
+{"contaminated": false, "scenario": "scan_T1", "mode": "both", "n": "2", "t0": 1797986486.105274, "first_guard": "ml", "first_action": "alert", "first_delay": 5.79, "blocked": true, "block_guard": "suricata", "block_delay": 150.28, "block_label": "PortScan", "conf": 1.0, "actions": {"ml:alert": 10, "suricata:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "suricata_cpu_mean": 1.4, "suricata_cpu_max": 2.0, "suricata_ram_mb": 517, "sensor_cpu_mean": 1.8, "sensor_cpu_max": 29.0, "sensor_ram_mb": 211}
+fait: idps/e2e/results_v2/scan_T1_both_3
+{"contaminated": false, "scenario": "scan_T1", "mode": "both", "n": "3", "t0": 1797986741.135898, "first_guard": "ml", "first_action": "alert", "first_delay": 5.84, "blocked": true, "block_guard": "suricata", "block_delay": 150.22, "block_label": "PortScan", "conf": 1.0, "actions": {"ml:alert": 10, "suricata:block": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "suricata_cpu_mean": 1.4, "suricata_cpu_max": 3.0, "suricata_ram_mb": 549, "sensor_cpu_mean": 1.8, "sensor_cpu_max": 26.0, "sensor_ram_mb": 211}
+== blocage 1 (attendu 600 s)
+{"time":"2026-12-23T01:49:23+0100","source":"suricata","duration":600}
+== attente de l'expiration reelle (~10 min)
+expire apres 597 s d'attente
+== rotation : logrotate suricata + responder.jsonl vide (copytruncate)
+offences.json:
+{"192.168.122.10": [1797986963.1165462]}== blocage 2 (attendu 3600 s)
+{"time":"2026-12-23T01:59:30+0100","source":"suricata","duration":3600}
+== blocage 3 (attendu 86400 s ; expiration FORCEE a la main, pas d'attente d'1 h)
+{"time":"2026-12-23T01:59:36+0100","source":"ml","duration":86400}
+== etat final
+table inet hybridshield {
+	set blacklist {
+		type ipv4_addr
+		timeout 10m
+		elements = { 192.168.122.10 timeout 1d expires 23h59m56s276ms }
+	}
+}
+{"192.168.122.10": [1797986963.1165462, 1797987570.6041658, 1797987576.3341515]}### FIN

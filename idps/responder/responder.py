@@ -18,13 +18,15 @@ SET = ["inet", "hybridshield", "blacklist"]
 DURATIONS = [600, 3600, 86400]     # 1re, 2e, 3e infraction et suivantes (s)
 MEMORY = 86400                     # une infraction est oubliee apres 24 h
 # Seuil de predict_proba par classe, partage par decide() et le capteur ML. Decision du 2026-12-19 revue apres les
-# mesures en direct : seuil unique 0,9 (un SSH normal a atteint 0,788 ; scans 0,98-0,99 ; hydra 1,0).
+# tests de bout en bout (2026-12-22) : deux seuils. PortScan 0,9 (scans 0,98-0,99). BruteForceSSH 0,8, PROVISOIRE : hydra lent
+# 0,803-1,0, mais un SSH normal a atteint 0,788 (2026-12-19) ; a confirmer avec plus de trafic normal.
 # DoS : ne bloque jamais, le seuil ne sert qu'a journaliser skip_spoofable.
-ML_THRESHOLDS = {"PortScan": 0.9, "BruteForceSSH": 0.9, "DoS": 0.7}
+ML_THRESHOLDS = {"PortScan": 0.9, "BruteForceSSH": 0.8, "DoS": 0.7}
 
 # sid -> classe du contrat ML. Une regle absente d'ici ne bloque jamais (ex. ET DROP/CINS :
 # elles se declenchent sur les sources usurpees d'un SYN flood).
-BLOCK_SIDS = {2001219: "BruteForceSSH", 2006546: "BruteForceSSH", 1000001: "PortScan", 1000002: "PortScan", 1000003: "BruteForceSSH", 1000004: "DoS"}
+BLOCK_SIDS = {2006546: "BruteForceSSH", 1000001: "PortScan", 1000002: "PortScan", 1000003: "BruteForceSSH", 1000004: "DoS"}
+ALERT_SIDS = {2001219: "BruteForceSSH"}  # 5 SYN en 120 s : un client normal l'atteint (2 scp + 1 ssh, 2026-12-22), alerte sans blocage
 SPOOFABLE_SIDS = {1000005}         # volume par destination : limite nftables, aucune IP bloquee
 
 
@@ -114,6 +116,8 @@ def handle(line):
         return
     if sid in SPOOFABLE_SIDS:
         return log("rate_limit_only", ip=None, source="suricata", reason=reason, sid=sid)
+    if sid in ALERT_SIDS:
+        return log("alert", ip=src, label=ALERT_SIDS[sid], confidence=1.0, source="suricata", reason=reason, sid=sid)
     if sid in BLOCK_SIDS:
         decide(src, BLOCK_SIDS[sid], 1.0, "suricata", reason, sid=sid,
                alert_time=e.get("timestamp"), flow_start=e.get("flow", {}).get("start"))
