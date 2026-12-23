@@ -1,0 +1,8 @@
+table inet hybridshield {
+	set blacklist {
+		type ipv4_addr
+		timeout 10m
+		elements = { 192.168.122.10 expires 9m39s536ms }
+	}
+}
+{"192.168.122.10": [1797979100.4720504]}

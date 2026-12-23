@@ -59,3 +59,22 @@ Normal traffic from Kali (one 15 min session, 132 flows, threshold run at 0.9, s
 4. Should the SSH ML window stay at 120 s, given 3 flows are needed and slow attacks produce one flow every 40-80 s?
 5. Cap or aggregate the sensor's `alert` lines under spoofed floods?
 6. Count SYN packets of `hydra -t 1` to explain finding 1 before writing it up?
+
+## 8. Final runs (2026-12-22/23, `results_v2/`)
+Settings: ML BruteForceSSH 0.8, 3 flows in 180 s; PortScan unchanged (0.9, 3 flows in 10 s); ET 2001219 alert-only. Both guards on, 3 runs per scenario, same delay definition as section 1. These results replace the SSH rows of section 2 for `both` mode; `hydra -t 4`, the fast scan and the floods were not rerun.
+
+| Scenario | Blocked | Blocked by | Delay s, mean (min-max) | ML scores |
+|---|---|---|---|---|
+| `hydra -t 1` | 3/3 | Suricata 1000003 (2), ML (1) | 61.8 (56.5-72.4) | 0.91-1.00 |
+| `hydra -t 1 -W 1` | 3/3 | ML | 77.3 (69.2-85.5) | 0.88-0.93 |
+| `hydra -t 1 -W 2` | 3/3 | ML | 92.4 (89.7-93.7) | 0.83-0.88 |
+| `hydra -t 1 -W 4` | 3/3 | ML, no Suricata alert | 128.9 (126.2-130.3) | 0.803-0.813 |
+| `hydra -t 1 -W 10` | 3/3 | ML, no Suricata alert | 164.4 (159.1-168.0) | 0.89-0.91 |
+| `nmap -T1 -p 20-40` | 3/3 | Suricata 1000002 | 150.2 (150.2-150.3) | 0.73-0.99 |
+
+- **Normal traffic** (3 x 12 min from Kali: commands, sessions with pauses, typing, small and large scp, web, refused login): 63 SSH connections, 0 blocks, p_BruteForceSSH max 0.563, third-highest score in any 180 s window 0.42. ET 2001219 fired 7 times on this client (alert only).
+- **Repeat offence**: 600 s, 3600 s, 86400 s, memory kept after log rotation. Only the first expiry was real; the second was forced by hand.
+- **Finding 1 explained**: hydra opens an extra connection 0.3 s after the first (15 runs out of 15), so with `-t 1` the 5th SYN arrives at 56-67 s, around the 60 s limit of rule 1000003. In section 2, `-W 1` was blocked by ET 2001219 (5 SYN in 120 s) in 6 runs out of 6, not by our rule.
+- **Finding 8 corrected**: the 0.896 flow started about 60 s after Suricata had blocked Kali, so it is probably made of blocked retransmissions, not normal traffic.
+- **Limits**: one scripted normal client; `-W 4` passes by 0.003; an older normal session reached 0.788; for `-W 1` and `-W 2`, ET 2001219 still sees the attack, ML blocks first only because that rule no longer blocks.
+- **Open**: alert flood on spoofed floods (finding 6). On `nmap -T1`, ML flags the probes from about 5 s but never blocks: probes are 15 s apart and the PortScan window is 10 s (a 60 s window would block at 35-51 s, simulated on the logs).

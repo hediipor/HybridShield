@@ -1,0 +1,5 @@
+1797979374.352207 IP 192.168.122.10.42706 > 192.168.122.50.22: Flags [S], seq 820637314, win 64240, options [mss 1460,sackOK,TS val 2779976863 ecr 0,nop,wscale 8], length 0
+1797979374.636846 IP 192.168.122.10.42712 > 192.168.122.50.22: Flags [S], seq 3005111882, win 64240, options [mss 1460,sackOK,TS val 2809693968 ecr 0,nop,wscale 8], length 0
+1797979453.403997 IP 192.168.122.10.48666 > 192.168.122.50.22: Flags [S], seq 985106093, win 64240, options [mss 1460,sackOK,TS val 1686056483 ecr 0,nop,wscale 8], length 0
+1797979534.190804 IP 192.168.122.10.39930 > 192.168.122.50.22: Flags [S], seq 433437608, win 64240, options [mss 1460,sackOK,TS val 1380259828 ecr 0,nop,wscale 8], length 0
+

@@ -1,0 +1,1 @@
+hydra_t1 both 1
