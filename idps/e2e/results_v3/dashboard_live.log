@@ -1,0 +1,71 @@
+{}
+active
+active
+active
+== 1. flood usurpé
+HPING 192.168.122.50 (eth0 192.168.122.50): S set, 40 headers + 0 data bytes
+
+--- 192.168.122.50 hping statistic ---
+243813 packets transmitted, 0 packets received, 100% packet loss
+round-trip min/avg/max = 0.0/0.0/0.0 ms
+               total        used        free      shared  buff/cache   available
+Mem:            1973        1615          93           4         418         358
+Swap:           1100           0        1100
+  RSS %CPU COMMAND
+720548 3.5 /usr/bin/suricata -D --af-packet -c /etc/suricata/suricata.yaml --pidfile /run/
+575324 11.4 /home/srv/hs-venv/bin/python -I /home/srv/HybridShield/idps/sensor/sensor.py -
+184096 5.2 /home/srv/dash-venv/bin/python3 /home/srv/dash-venv/bin/streamlit run dashboard
+48668  0.0 /usr/lib/systemd/systemd-journald
+== 2. hydra lent
+Hydra v9.7 (c) 2023 by van Hauser/THC & David Maciejak - Please do not use in military or secret service organizations, or for illegal purposes (this is non-binding, these *** ignore laws and ethics anyway).
+
+Hydra (https://github.com/vanhauser-thc/thc-hydra) starting at 2026-12-30 21:00:40
+[DATA] max 1 task per 1 server, overall 1 task, 201 login tries (l:1/p:201), ~201 tries per task
+[DATA] attacking ssh://192.168.122.50:22/
+[WARNING] Restorefile (ignored ...) from a previous session found, to prevent overwriting, ./hydra.restore
+[STATUS] 6.00 tries/min, 6 tries in 00:01h, 195 to do in 00:33h, 1 active
+[STATUS] 4.00 tries/min, 12 tries in 00:03h, 189 to do in 00:48h, 1 active
+The session file ./hydra.restore was written. Type "hydra -R" to resume session.
+== 3. scan
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-12-30 21:03 +0100
+{"ts": 1798660784.7975981, "time": "2026-12-30T20:59:44+0100", "action": "rate_limit_only", "ip": null, "source": "suricata", "reason": "HYBRIDSHIELD SYN Flood HTTP (volume par destination)", "sid": 1000005}
+{"ts": 1798660792.7495627, "time": "2026-12-30T20:59:52+0100", "action": "alert", "ip": "157.175.157.110", "label": "DoS", "confidence": 0.9999, "source": "ml", "reason": "ML DoS p=1.00", "sid": null, "flow_start": "2026-12-30T20:59:44.463423+01:00"}
+{"ts": 1798660792.7523234, "time": "2026-12-30T20:59:52+0100", "action": "alert", "ip": "234.75.139.121", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T20:59:44.463617+01:00"}
+{"ts": 1798660792.7564983, "time": "2026-12-30T20:59:52+0100", "action": "alert", "ip": "148.253.246.175", "label": "DoS", "confidence": 0.9999, "source": "ml", "reason": "ML DoS p=1.00", "sid": null, "flow_start": "2026-12-30T20:59:44.463744+01:00"}
+{"ts": 1798660792.7585273, "time": "2026-12-30T20:59:52+0100", "action": "alert", "ip": "147.200.32.246", "label": "DoS", "confidence": 0.9999, "source": "ml", "reason": "ML DoS p=1.00", "sid": null, "flow_start": "2026-12-30T20:59:44.463907+01:00"}
+{"ts": 1798660792.7628405, "time": "2026-12-30T20:59:52+0100", "action": "alert", "ip": "181.1.134.34", "label": "DoS", "confidence": 0.9999, "source": "ml", "reason": "ML DoS p=1.00", "sid": null, "flow_start": "2026-12-30T20:59:44.464108+01:00"}
+{"ts": 1798660792.770566, "time": "2026-12-30T20:59:52+0100", "action": "alert", "ip": "217.113.9.86", "label": "DoS", "confidence": 0.9999, "source": "ml", "reason": "ML DoS p=1.00", "sid": null, "flow_start": "2026-12-30T20:59:44.464228+01:00"}
+{"ts": 1798660792.7754261, "time": "2026-12-30T20:59:52+0100", "action": "alert", "ip": "239.224.111.211", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T20:59:44.464507+01:00"}
+{"ts": 1798660792.7867053, "time": "2026-12-30T20:59:52+0100", "action": "alert", "ip": "187.68.224.90", "label": "DoS", "confidence": 0.9999, "source": "ml", "reason": "ML DoS p=1.00", "sid": null, "flow_start": "2026-12-30T20:59:44.464644+01:00"}
+{"ts": 1798660792.7945335, "time": "2026-12-30T20:59:52+0100", "action": "alert", "ip": "120.176.55.120", "label": "DoS", "confidence": 0.9999, "source": "ml", "reason": "ML DoS p=1.00", "sid": null, "flow_start": "2026-12-30T20:59:44.464803+01:00"}
+{"ts": 1798660792.8024864, "time": "2026-12-30T20:59:52+0100", "action": "alert", "ip": "251.113.151.11", "label": "DoS", "confidence": 0.9999, "source": "ml", "reason": "ML DoS p=1.00", "sid": null, "flow_start": "2026-12-30T20:59:44.465001+01:00"}
+{"ts": 1798660794.747571, "time": "2026-12-30T20:59:54+0100", "action": "rate_limit_only", "ip": null, "source": "suricata", "reason": "HYBRIDSHIELD SYN Flood HTTP (volume par destination)", "sid": 1000005}
+{"ts": 1798660803.4217026, "time": "2026-12-30T21:00:03+0100", "action": "alert", "ip": null, "label": "DoS", "confidence": null, "source": "ml", "sid": null, "count": 9198, "reason": "ML DoS : 9198 autres alertes en 12 s (journal limite)"}
+{"ts": 1798660804.7893338, "time": "2026-12-30T21:00:04+0100", "action": "rate_limit_only", "ip": null, "source": "suricata", "reason": "HYBRIDSHIELD SYN Flood HTTP (volume par destination)", "sid": 1000005}
+{"ts": 1798660805.4679432, "time": "2026-12-30T21:00:05+0100", "action": "alert", "ip": "111.11.9.81", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T20:59:59.092294+01:00"}
+{"ts": 1798660805.4681036, "time": "2026-12-30T21:00:05+0100", "action": "alert", "ip": "243.176.108.0", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T20:59:59.092772+01:00"}
+{"ts": 1798660805.4682086, "time": "2026-12-30T21:00:05+0100", "action": "alert", "ip": "254.7.161.7", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T20:59:59.093132+01:00"}
+{"ts": 1798660805.469064, "time": "2026-12-30T21:00:05+0100", "action": "alert", "ip": "221.189.217.187", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T20:59:59.093499+01:00"}
+{"ts": 1798660805.4722445, "time": "2026-12-30T21:00:05+0100", "action": "alert", "ip": "147.253.229.125", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T20:59:59.093863+01:00"}
+{"ts": 1798660805.4767342, "time": "2026-12-30T21:00:05+0100", "action": "alert", "ip": "70.194.4.121", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T20:59:59.094214+01:00"}
+{"ts": 1798660805.4854608, "time": "2026-12-30T21:00:05+0100", "action": "alert", "ip": "234.216.112.147", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T20:59:59.094452+01:00"}
+{"ts": 1798660805.4893372, "time": "2026-12-30T21:00:05+0100", "action": "alert", "ip": "148.159.72.205", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T20:59:59.094810+01:00"}
+{"ts": 1798660805.4920607, "time": "2026-12-30T21:00:05+0100", "action": "alert", "ip": "60.96.185.27", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T20:59:59.095286+01:00"}
+{"ts": 1798660805.500364, "time": "2026-12-30T21:00:05+0100", "action": "alert", "ip": "81.222.189.62", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T20:59:59.104262+01:00"}
+{"ts": 1798660817.5681775, "time": "2026-12-30T21:00:17+0100", "action": "alert", "ip": null, "label": "DoS", "confidence": null, "source": "ml", "sid": null, "count": 9193, "reason": "ML DoS : 9193 autres alertes en 13 s (journal limite)"}
+{"ts": 1798660819.1936655, "time": "2026-12-30T21:00:19+0100", "action": "alert", "ip": "99.118.27.99", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T21:00:12.321992+01:00"}
+{"ts": 1798660819.193786, "time": "2026-12-30T21:00:19+0100", "action": "alert", "ip": "3.241.3.108", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T21:00:12.322572+01:00"}
+{"ts": 1798660819.1938534, "time": "2026-12-30T21:00:19+0100", "action": "alert", "ip": "202.37.123.16", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T21:00:12.323074+01:00"}
+{"ts": 1798660819.1939142, "time": "2026-12-30T21:00:19+0100", "action": "alert", "ip": "223.201.14.193", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T21:00:12.323410+01:00"}
+{"ts": 1798660819.1939728, "time": "2026-12-30T21:00:19+0100", "action": "alert", "ip": "122.243.217.28", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T21:00:12.324150+01:00"}
+{"ts": 1798660819.1940284, "time": "2026-12-30T21:00:19+0100", "action": "alert", "ip": "239.202.210.194", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T21:00:12.324424+01:00"}
+{"ts": 1798660819.1941013, "time": "2026-12-30T21:00:19+0100", "action": "alert", "ip": "201.52.103.134", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T21:00:12.324886+01:00"}
+{"ts": 1798660819.1941562, "time": "2026-12-30T21:00:19+0100", "action": "alert", "ip": "34.35.157.11", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T21:00:12.325244+01:00"}
+{"ts": 1798660819.1942217, "time": "2026-12-30T21:00:19+0100", "action": "alert", "ip": "114.162.229.11", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T21:00:12.325970+01:00"}
+{"ts": 1798660819.194284, "time": "2026-12-30T21:00:19+0100", "action": "alert", "ip": "163.207.70.4", "label": "DoS", "confidence": 0.7978, "source": "ml", "reason": "ML DoS p=0.80", "sid": null, "flow_start": "2026-12-30T21:00:12.326691+01:00"}
+{"ts": 1798660829.5855124, "time": "2026-12-30T21:00:29+0100", "action": "alert", "ip": null, "label": "DoS", "confidence": null, "source": "ml", "sid": null, "count": 750, "reason": "ML DoS : 750 autres alertes en 11 s (journal limite)"}
+{"ts": 1798660849.1600697, "time": "2026-12-30T21:00:49+0100", "action": "alert", "ip": "192.168.122.10", "label": "BruteForceSSH", "confidence": 0.8902, "source": "ml", "reason": "ML BruteForceSSH p=0.89", "sid": null, "flow_start": "2026-12-30T21:00:41.061251+01:00"}
+{"ts": 1798660929.813322, "time": "2026-12-30T21:02:09+0100", "action": "alert", "ip": "192.168.122.10", "label": "BruteForceSSH", "confidence": 0.9195, "source": "ml", "reason": "ML BruteForceSSH p=0.92", "sid": null, "flow_start": "2026-12-30T21:01:59.792883+01:00"}
+{"ts": 1798661010.2483418, "time": "2026-12-30T21:03:30+0100", "action": "block", "duration": 600, "ip": "192.168.122.10", "label": "BruteForceSSH", "confidence": 0.9061666666666666, "source": "ml", "reason": "ML BruteForceSSH p=0.91 (3 flux en 180 s)", "sid": null, "flow_start": "2026-12-30T21:03:20.619167+01:00"}
+{"ts": 1798661035.9083438, "time": "2026-12-30T21:03:55+0100", "action": "block", "duration": 3600, "ip": "192.168.122.10", "label": "PortScan", "confidence": 1.0, "source": "suricata", "reason": "HYBRIDSHIELD PortScan SYN lent", "sid": 1000002, "alert_time": "2026-12-30T21:03:55.760898+0100", "flow_start": "2026-12-30T21:03:55.760898+0100"}
+### FIN
