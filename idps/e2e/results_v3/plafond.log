@@ -1,0 +1,26 @@
+kali@192.168.122.10: Permission denied (publickey,password).
+attaquant encore actif sur Kali
+kali@192.168.122.10: Permission denied (publickey,password).
+attaquant encore actif sur Kali
+kali@192.168.122.10: Permission denied (publickey,password).
+attaquant encore actif sur Kali
+kali@192.168.122.10: Permission denied (publickey,password).
+attaquant encore actif sur Kali
+active
+active
+active
+active
+### FIN
+fait: idps/e2e/results_v3/flood_rand_both_1
+{"contaminated": false, "scenario": "flood_rand", "mode": "both", "n": "1", "t0": 1798659186.029807, "first_guard": "suricata", "first_action": "rate_limit_only", "first_delay": 0.33, "blocked": false, "block_guard": null, "block_delay": null, "block_label": null, "conf": null, "actions": {"suricata:rate_limit_only": 3, "ml:alert": 22}, "pw_found": false, "false_blocks": 0, "duration": null, "suricata_cpu_mean": 10.6, "suricata_cpu_max": 22.0, "suricata_ram_mb": 707, "sensor_cpu_mean": 63.5, "sensor_cpu_max": 102.0, "sensor_ram_mb": 310}
+fait: idps/e2e/results_v3/flood_rand_both_2
+{"contaminated": false, "scenario": "flood_rand", "mode": "both", "n": "2", "t0": 1798659290.669041, "first_guard": "suricata", "first_action": "rate_limit_only", "first_delay": 0.35, "blocked": false, "block_guard": null, "block_delay": null, "block_label": null, "conf": null, "actions": {"suricata:rate_limit_only": 3, "ml:alert": 22}, "pw_found": false, "false_blocks": 0, "duration": null, "sensor_cpu_mean": 65.3, "sensor_cpu_max": 104.0, "sensor_ram_mb": 302, "suricata_cpu_mean": 9.5, "suricata_cpu_max": 20.0, "suricata_ram_mb": 707}
+fait: idps/e2e/results_v3/flood_rand_both_3
+{"contaminated": false, "scenario": "flood_rand", "mode": "both", "n": "3", "t0": 1798659395.666119, "first_guard": "suricata", "first_action": "rate_limit_only", "first_delay": 0.29, "blocked": false, "block_guard": null, "block_delay": null, "block_label": null, "conf": null, "actions": {"suricata:rate_limit_only": 3, "ml:alert": 22}, "pw_found": false, "false_blocks": 0, "duration": null, "sensor_cpu_mean": 65.4, "sensor_cpu_max": 104.0, "sensor_ram_mb": 306, "suricata_cpu_mean": 10.1, "suricata_cpu_max": 24.0, "suricata_ram_mb": 690}
+fait: idps/e2e/results_v3/scan_full_ml_1
+{"contaminated": false, "scenario": "scan_full", "mode": "ml", "n": "1", "t0": 1798659473.106386, "first_guard": "ml", "first_action": "alert", "first_delay": 6.21, "blocked": true, "block_guard": "ml", "block_delay": 6.21, "block_label": "PortScan", "conf": 0.9931004297672288, "actions": {"ml:alert": 4, "ml:block": 1, "ml:skip_spoofable": 1}, "pw_found": false, "false_blocks": 0, "duration": 600, "sensor_cpu_mean": 4.7, "sensor_cpu_max": 73.0, "sensor_ram_mb": 207}
+active
+active
+active
+active
+### FIN

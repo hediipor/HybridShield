@@ -49,6 +49,22 @@ assert len(calls) == c and len(logs) == n
 a.expire(1000)
 assert not a.mute and not a.recent
 
+# flood usurpe : 5000 sources differentes -> 10 lignes + 1 resume ; le blocage d'un vrai scan n'est pas limite
+calls, logs = [], []
+a = Aggregator(lambda *x, **k: calls.append(x[:2]), lambda action, **f: logs.append((f["ip"], f.get("count"))))
+for i in range(5000):
+    a.detect(f"10.9.{i // 250}.{i % 250}", "DoS", 0.75, 0, 2000)
+    a.detect(f"10.8.{i // 250}.{i % 250}", "PortScan", 0.95, 0, 2000)
+for t in (2001, 2002, 2003):
+    a.detect("10.0.0.7", "PortScan", 0.95, 0, t)
+assert calls == [("10.0.0.7", "PortScan")] and len(logs) == 20
+a.expire(2005)
+assert len(logs) == 20                             # fenetre pas finie
+a.expire(2010)
+assert logs[20:] == [(None, 4990), (None, 4992)]
+a.detect("10.0.0.8", "DoS", 0.75, 0, 2011)
+assert len(logs) == 23                             # nouvelle fenetre
+
 # option --scores : une ligne par flux, Normal compris, probabilites qui somment a 1
 out = os.path.join(tempfile.mkdtemp(), "scores.csv")
 flows = pd.read_csv(ROOT / "models" / "sample_flows.csv").drop(columns="expected")

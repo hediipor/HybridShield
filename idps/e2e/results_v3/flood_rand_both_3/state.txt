@@ -1,0 +1,7 @@
+table inet hybridshield {
+	set blacklist {
+		type ipv4_addr
+		timeout 10m
+	}
+}
+{}

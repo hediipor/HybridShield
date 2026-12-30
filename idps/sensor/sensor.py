@@ -35,6 +35,7 @@ ID_TO_CLASS = {int(k): v for k, v in META["id_to_class"].items()}
 MIN_FLOWS = 3  # flux suspects (meme IP, meme label) avant decide(), dans la fenetre de la classe (s) :
 WINDOWS = {"PortScan": 10, "BruteForceSSH": 180, "DoS": 10}  # hydra -W 10 : un flux toutes les 80 s, donc 3 flux en 160 s
 ALERT_FLOOR = 0.7  # sous ce score, rien n'est journalise : le SSH normal sort BruteForceSSH vers 0,57 (66 flux sur 81)
+ALERT_MAX, ALERT_WINDOW = 10, 10  # au plus 10 lignes "alert" par label en 10 s, toutes IP confondues, puis une ligne de resume (flood usurpe)
 
 
 class Session(FlowSession):
@@ -65,6 +66,7 @@ class Aggregator:
         self.recent = defaultdict(deque)  # (ip, label) -> instants des flux suspects
         self.blocked = set()              # IP deja dans le set nftables : le capteur voit encore ses paquets, on se tait
         self.mute = {}                    # (ip, label) -> pas de nouvel appel avant (evite 300 000 lignes pendant un flood)
+        self.burst = {}                   # label -> [debut de la fenetre, nombre d'alertes]
 
     def detect(self, ip, label, conf, start, now):
         key = (ip, label)
@@ -84,6 +86,10 @@ class Aggregator:
                 return self.decide(ip, label, conf, "ml", f"{reason} ({MIN_FLOWS} flux en {window} s)", **info)
         if conf < ALERT_FLOOR:
             return
+        burst = self.burst.setdefault(label, [now, 0])
+        burst[1] += 1
+        if burst[1] > ALERT_MAX:  # seul le journal est limite : decide() a deja ete evalue plus haut
+            return
         self.log("alert", ip=ip, label=label, confidence=round(conf, 4), source="ml", reason=reason, sid=None, **info)
 
     def expire(self, now):  # memoire bornee meme sous flood avec IP usurpees
@@ -91,6 +97,12 @@ class Aggregator:
             del self.mute[k]
         for k in [k for k, q in self.recent.items() if not q or q[-1] < now - WINDOWS[k[1]]]:
             del self.recent[k]
+        for label, (start, n) in list(self.burst.items()):
+            if now - start >= ALERT_WINDOW:
+                del self.burst[label]
+                if n > ALERT_MAX:
+                    self.log("alert", ip=None, label=label, confidence=None, source="ml", sid=None, count=n - ALERT_MAX,
+                             reason=f"ML {label} : {n - ALERT_MAX} autres alertes en {now - start:.0f} s (journal limite)")
 
 
 def blocked_ips():
