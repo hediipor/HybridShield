@@ -1,0 +1,13 @@
+# Thème du tableau de bord (dashboard/app.py), lu quand streamlit est lancé depuis la racine du dépôt
+[client]
+toolbarMode = "viewer"
+
+[theme]
+base = "dark"
+primaryColor = "#2F74D0"
+backgroundColor = "#0E1F33"
+secondaryBackgroundColor = "#142B45"
+textColor = "#DCE6EF"
+
+[theme.sidebar]
+backgroundColor = "#0A1727"
