@@ -8,6 +8,9 @@ After=nftables.service suricata.service hybridshield-responder.service
 ExecStart=/home/srv/hs-venv/bin/python -I /home/srv/HybridShield/idps/sensor/sensor.py --iface enp1s0
 Restart=always
 RestartSec=2
+# un flood sature un coeur : Suricata reste prioritaire (poids par defaut 100), le capteur garde le CPU libre ; pic mesure 575 Mo
+CPUWeight=20
+MemoryMax=800M
 LogsDirectory=hybridshield
 StateDirectory=hybridshield
 CapabilityBoundingSet=CAP_NET_RAW CAP_NET_ADMIN CAP_DAC_READ_SEARCH
